@@ -15,6 +15,46 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+
+                    @if (auth()->user()->hasRole('Admin'))
+                        <flux:sidebar.item icon="trophy" :href="route('games.index')" :current="request()->routeIs('games.*')" wire:navigate>
+                            {{ __('Games') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="trophy" :href="route('markets.index')" :current="request()->routeIs('markets.*')" wire:navigate>
+                            {{ __('Markets') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="banknotes" :href="route('wallet.transactions')" :current="request()->routeIs('wallet.transactions')" wire:navigate>
+                            {{ __('Wallet transactions') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="chart-bar" :href="route('results.index')" :current="request()->routeIs('results.*')" wire:navigate>
+                            {{ __('Results') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="chart-bar" :href="route('reports.index')" :current="request()->routeIs('reports.*')" wire:navigate>
+                            {{ __('Reports') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')" wire:navigate>
+                            {{ __('Users') }}
+                        </flux:sidebar.item>
+                    @endif
+
+                    <flux:sidebar.item icon="wallet" :href="route('wallet.index')" :current="request()->routeIs('wallet.index')" wire:navigate>
+                        {{ __('Wallet') }}
+                    </flux:sidebar.item>
+
+                    <flux:sidebar.item icon="ticket" :href="route('bids.place')" :current="request()->routeIs('bids.place')" wire:navigate>
+                        {{ __('Place bid') }}
+                    </flux:sidebar.item>
+
+                    @if (auth()->user()->hasRole('Admin'))
+                        <flux:sidebar.item icon="ticket" :href="route('bids.index')" :current="request()->routeIs('bids.index')" wire:navigate>
+                            {{ __('Bids') }}
+                        </flux:sidebar.item>
+                    @endif
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
