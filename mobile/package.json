@@ -1,0 +1,25 @@
+{
+  "name": "matka-platform-android",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check:url": "node scripts/verify-backend-url.mjs",
+    "android:add": "npm run build && cap add android",
+    "cap:sync": "npm run check:url && npm run build && cap sync android",
+    "android": "cap open android",
+    "apk:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.1.3"
+  }
+}

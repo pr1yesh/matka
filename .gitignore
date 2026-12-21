@@ -1,5 +1,15 @@
 /.phpunit.cache
 /node_modules
+/mobile/node_modules
+/mobile/dist
+/mobile/.env
+/mobile/android/.gradle
+/mobile/android/build
+/mobile/android/app/build
+/mobile/android/local.properties
+/mobile/keystore
+*.jks
+*.keystore
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot

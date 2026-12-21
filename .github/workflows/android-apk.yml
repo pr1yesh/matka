@@ -1,0 +1,56 @@
+name: android-apk
+
+on:
+  workflow_dispatch:
+    inputs:
+      backend_url:
+        description: Deployed Matka Platform HTTPS URL
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-37"
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Build debug APK
+        working-directory: mobile
+        env:
+          MATKA_WEB_URL: ${{ inputs.backend_url }}
+        run: npm run apk:debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: matka-platform-android-debug
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
