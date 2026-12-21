@@ -45,6 +45,10 @@
     ::file-selector-button {
         border-color: var(--color-gray-200, currentColor);
     }
+
+    html { background: #080d18; }
+    body { background: radial-gradient(circle at top right, rgba(183, 143, 74, 0.07), transparent 24rem), #080d18; }
+    ::selection { background: #d4af62; color: #101827; }
 }
 
 [data-flux-field]:not(ui-radio, ui-checkbox) {
@@ -64,3 +68,19 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+@layer components {
+    .premium-shell { background: radial-gradient(circle at 85% 0%, rgba(212, 175, 98, 0.08), transparent 25rem), #080d18; }
+    .premium-surface { @apply rounded-2xl border border-white/8 bg-white/[0.035] shadow-[0_24px_70px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl; }
+    .premium-card { @apply relative overflow-hidden rounded-2xl border border-white/8 bg-[#101724]/95 p-5 shadow-[0_20px_50px_-35px_rgba(0,0,0,0.95)] transition duration-200 hover:-translate-y-0.5 hover:border-[#d4af62]/25; }
+    .premium-card-gold { background: linear-gradient(135deg, #d4af62 0%, #b8893c 100%); color: #101827; }
+    .premium-kicker { @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d4af62]; }
+    .premium-title { @apply text-xl font-semibold tracking-tight text-white sm:text-2xl; }
+    .premium-table { @apply w-full border-collapse text-sm; }
+    .premium-table th { @apply border-b border-white/8 bg-white/[0.025] px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8d98aa]; }
+    .premium-table td { @apply border-b border-white/[0.055] px-4 py-4 text-[#dfe4ec]; }
+    .premium-table tr:last-child td { @apply border-b-0; }
+    .premium-table tbody tr { @apply transition-colors hover:bg-white/[0.025]; }
+    .premium-input-shell { @apply rounded-xl border border-white/10 bg-white/[0.035] text-white outline-none transition focus-within:border-[#d4af62]/60 focus-within:ring-4 focus-within:ring-[#d4af62]/10; }
+    .premium-status { @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold capitalize; }
+}

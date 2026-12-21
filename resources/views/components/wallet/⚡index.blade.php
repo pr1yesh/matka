@@ -72,61 +72,67 @@ new #[Title('Wallet')] class extends Component
 };
 ?>
 
-<div class="flex h-full w-full flex-1 flex-col gap-6 p-6">
+<div class="flex h-full w-full flex-1 flex-col gap-5 p-4 sm:gap-6 sm:p-6 lg:p-8">
     <div>
-        <flux:heading size="xl">{{ __('Wallet') }}</flux:heading>
-        <flux:subheading>{{ __('Deposit funds or request a withdrawal.') }}</flux:subheading>
+        <p class="premium-kicker">{{ __('Financial center') }}</p>
+        <flux:heading size="xl" class="mt-1 text-white">{{ __('Wallet') }}</flux:heading>
+        <flux:subheading class="text-[#8d98aa]">{{ __('Manage deposits and withdrawals securely.') }}</flux:subheading>
     </div>
 
-    <div class="grid gap-4 md:grid-cols-3">
-        <div class="rounded-xl border border-neutral-200 p-5 dark:border-neutral-700">
-            <flux:subheading>{{ __('Available balance') }}</flux:subheading>
-            <div class="mt-2 text-3xl font-semibold">₹{{ number_format((float) $wallet->balance, 2) }}</div>
+    <div class="grid gap-5 xl:grid-cols-[minmax(280px,.75fr)_minmax(0,1.25fr)]">
+        <section class="premium-card-gold premium-card min-h-56 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#604820]">{{ __('Available balance') }}</p>
+                <span class="rounded-full border border-[#604820]/15 bg-white/20 px-2.5 py-1 text-xs font-bold">INR</span>
+            </div>
+            <div>
+                <p class="text-4xl font-bold tracking-tight">₹{{ number_format((float) $wallet->balance, 2) }}</p>
+                <p class="mt-2 text-sm text-[#604820]">{{ __('Ready for betting') }}</p>
+            </div>
+        </section>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+            <form wire:submit="requestDeposit" class="premium-surface grid content-start gap-4 p-5">
+                <div class="flex items-center justify-between"><flux:heading class="text-white">{{ __('Deposit') }}</flux:heading><span class="size-2 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,.7)]"></span></div>
+                <flux:input wire:model="amount" :label="__('Amount')" type="number" min="1" step="0.01" required class="premium-input-shell" />
+                <flux:input wire:model="description" :label="__('Reference')" placeholder="UPI / bank reference" class="premium-input-shell" />
+                <flux:button variant="primary" type="submit" class="mt-1 bg-[#d4af62]! text-[#101827]!">{{ __('Submit deposit') }}</flux:button>
+            </form>
+
+            <form wire:submit="requestWithdrawal" class="premium-surface grid content-start gap-4 p-5">
+                <div class="flex items-center justify-between"><flux:heading class="text-white">{{ __('Withdrawal') }}</flux:heading><span class="size-2 rounded-full bg-[#d4af62] shadow-[0_0_14px_rgba(212,175,98,.6)]"></span></div>
+                <flux:input wire:model="amount" :label="__('Amount')" type="number" min="1" step="0.01" required class="premium-input-shell" />
+                <flux:input wire:model="description" :label="__('Destination')" placeholder="Account or UPI details" class="premium-input-shell" />
+                <flux:button variant="danger" type="submit" class="mt-1">{{ __('Submit withdrawal') }}</flux:button>
+            </form>
         </div>
-
-        <form wire:submit="requestDeposit" class="grid content-start gap-3 rounded-xl border border-neutral-200 p-5 dark:border-neutral-700">
-            <flux:heading>{{ __('Request deposit') }}</flux:heading>
-            <flux:input wire:model="amount" :label="__('Amount')" type="number" min="1" step="0.01" required />
-            <flux:input wire:model="description" :label="__('Note')" placeholder="UPI / bank reference" />
-            <flux:button variant="primary" type="submit">{{ __('Submit deposit') }}</flux:button>
-        </form>
-
-        <form wire:submit="requestWithdrawal" class="grid content-start gap-3 rounded-xl border border-neutral-200 p-5 dark:border-neutral-700">
-            <flux:heading>{{ __('Request withdrawal') }}</flux:heading>
-            <flux:input wire:model="amount" :label="__('Amount')" type="number" min="1" step="0.01" required />
-            <flux:input wire:model="description" :label="__('Note')" placeholder="Account or UPI details" />
-            <flux:button variant="danger" type="submit">{{ __('Submit withdrawal') }}</flux:button>
-        </form>
     </div>
 
-    <div class="overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-        <table class="w-full text-sm">
-            <thead class="bg-neutral-50 text-left dark:bg-neutral-900">
-                <tr>
-                    <th class="px-4 py-3">{{ __('Reference') }}</th>
-                    <th class="px-4 py-3">{{ __('Type') }}</th>
-                    <th class="px-4 py-3">{{ __('Amount') }}</th>
-                    <th class="px-4 py-3">{{ __('Status') }}</th>
-                    <th class="px-4 py-3">{{ __('Date') }}</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-neutral-200 dark:divide-neutral-700">
-                @forelse ($transactions as $transaction)
-                    <tr wire:key="transaction-{{ $transaction->id }}">
-                        <td class="px-4 py-3 font-mono text-xs">{{ $transaction->reference ?? '—' }}</td>
-                        <td class="px-4 py-3 capitalize">{{ $transaction->type }}</td>
-                        <td class="px-4 py-3">₹{{ number_format((float) $transaction->amount, 2) }}</td>
-                        <td class="px-4 py-3">
-                            <flux:badge :color="$transaction->status === 'completed' ? 'lime' : ($transaction->status === 'rejected' ? 'red' : 'amber')">{{ ucfirst($transaction->status) }}</flux:badge>
-                        </td>
-                        <td class="px-4 py-3 text-neutral-500">{{ $transaction->created_at->format('d M Y, H:i') }}</td>
-                    </tr>
-                @empty
-                    <tr><td colspan="5" class="px-4 py-8 text-center text-neutral-500">{{ __('No wallet activity yet.') }}</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+    <section class="premium-surface overflow-hidden">
+        <header class="border-b border-white/[0.07] px-5 py-4"><p class="premium-kicker">{{ __('Ledger') }}</p><flux:heading class="mt-1 text-white">{{ __('Wallet activity') }}</flux:heading></header>
+        <div class="overflow-x-auto">
+            <table class="premium-table min-w-[700px]">
+                <thead><tr><th>{{ __('Reference') }}</th><th>{{ __('Type') }}</th><th>{{ __('Amount') }}</th><th>{{ __('Status') }}</th><th>{{ __('Date') }}</th></tr></thead>
+                <tbody>
+                    @forelse ($transactions as $transaction)
+                        <tr wire:key="transaction-{{ $transaction->id }}">
+                            <td class="font-mono text-xs text-[#8d98aa]">{{ $transaction->reference ?? '—' }}</td>
+                            <td class="capitalize text-white">{{ $transaction->type }}</td>
+                            <td class="font-semibold">₹{{ number_format((float) $transaction->amount, 2) }}</td>
+                            <td>
+                                <span class="premium-status {{ $transaction->status === 'completed' ? 'border-emerald-400/20 bg-emerald-400/8 text-emerald-300' : ($transaction->status === 'rejected' ? 'border-red-400/20 bg-red-400/8 text-red-300' : 'border-amber-400/20 bg-amber-400/8 text-amber-300') }}">
+                                    {{ ucfirst($transaction->status) }}
+                                </span>
+                            </td>
+                            <td class="text-[#8d98aa]">{{ $transaction->created_at->format('d M Y · H:i') }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="py-12 text-center text-[#8d98aa]">{{ __('No wallet activity yet.') }}</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
 
     <div>{{ $transactions->links() }}</div>
 </div>
